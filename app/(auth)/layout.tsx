@@ -1,0 +1,46 @@
+import React, { ReactNode } from 'react'
+import Image from 'next/image'
+const layout = ({ children }: { children: ReactNode }) => {
+  return (
+    <div className="flex min-h-screen">
+      {/* 左侧边栏 */}
+      <section className="hidden w-1/2 items-center justify-center bg-brand p-10 lg:flex xl:w-2/5">
+        <div className="flex flex-col max-h-[800px] max-w-[430px] justify-center space-y-12">
+          <Image
+            src="/assets/icons/logo-full.svg"
+            alt="logo"
+            width={224}
+            height={82}
+            className="h-auto"
+          />
+          <div className="text-white space-y-5">
+            <h1>Manage your files the best way</h1>
+            <p>This is a place where you can store all your documents.</p>
+          </div>
+          <Image
+            src="/assets/images/files.png"
+            alt="Files"
+            width={342}
+            height={342}
+            className="transition-all hover:rotate-2 hover:scale-105"
+          />
+        </div>
+      </section>
+      {/* 右侧边栏 */}
+      <section className="flex flex-1 flex-col items-center bg-white p-4 py-10 lg:justify-center lg:p-10 lg:py-0">
+        <div className="mb-16 lg:hidden">
+          <Image
+            src="/assets/icons/logo-full-brand.svg"
+            alt="logo"
+            width={224}
+            height={82}
+            className="h-auto w-[200px] lg:w-[250px]"
+          />
+        </div>
+        {children}
+      </section>
+    </div>
+  )
+}
+
+export default layout
